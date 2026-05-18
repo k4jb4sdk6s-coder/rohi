@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>För Dig ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(to bottom,#ff8fab,#ffc2d1);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial,sans-serif;
+}
+
+/* FALLING HEARTS */
+.heart-fall{
+    position:absolute;
+    top:-10px;
+    color:red;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+/* WRAPPER */
+.wrapper{
+    position:relative;
+    width:350px;
+    max-width:90%;
+    height:250px;
+    perspective:1000px;
+}
+
+/* ENVELOPE */
+.envelope{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff477e;
+    border-radius:10px;
+    cursor:pointer;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TOP FLAP */
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff5d8f;
+    clip-path:polygon(0 0, 50% 50%, 100% 0);
+    transform-origin:top;
+    transition:1s;
+    z-index:3;
+}
+
+/* LETTER */
+.letter{
+    position:absolute;
+    width:92%;
+    height:92%;
+    background:white;
+    left:4%;
+    top:100%;
+    border-radius:15px;
+    padding:20px;
+    overflow:auto;
+    transition:1s;
+    z-index:2;
+}
+
+.letter h1{
+    text-align:center;
+    color:#ff477e;
+    margin-bottom:15px;
+}
+
+.letter p{
+    color:#444;
+    line-height:1.6;
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+/* HEART */
+.big-heart{
+    position:absolute;
+    font-size:70px;
+    top:80px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:4;
+    animation:beat 1s infinite;
+    transition:1s;
+}
+
+@keyframes beat{
+    0%{transform:translateX(-50%) scale(1);}
+    50%{transform:translateX(-50%) scale(1.2);}
+    100%{transform:translateX(-50%) scale(1);}
+}
+
+/* OPEN ANIMATION */
+.wrapper.open .flap{
+    transform:rotateX(180deg);
+}
+
+.wrapper.open .letter{
+    top:4%;
+}
+
+.wrapper.open .big-heart{
+    opacity:0;
+}
+
+/* BUTTON */
+.open-btn{
+    position:absolute;
+    bottom:-70px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff477e;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 SÄKERHETSKONTROLL: Hemlig länk + lösenord -->
+<script>
+// ---- Hemlig länk-nyckel ----
+const urlParams = new URLSearchParams(window.location.search);
+const key = urlParams.get("key");
+
+// Ändra nyckeln här om du vill
+const correctKey = "hemligt123";
+
+// ---- Lösenord ----
+const correctPassword = "ilarohiogalbi";
+
+// Kontrollera länk först
+if (key !== correctKey) {
+    document.body.innerHTML = `
+        <h1 style="color:white; text-align:center; margin-top:40vh;">
+            Åtkomst nekad ❌<br>
+            (Fel länk)
+        </h1>`;
+} else {
+    // Om länken är rätt → fråga om lösenord
+    let input = prompt("Skriv lösenordet för att öppna sidan:");
+
+    if (input !== correctPassword) {
+        document.body.innerHTML = `
+            <h1 style="color:white; text-align:center; margin-top:40vh;">
+                Fel lösenord ❌
+            </h1>`;
+    }
+}
+</script>
+
+<script>
+for(let i=0;i<40;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart-fall");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    heart.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="wrapper" id="wrapper">
+
+    <div class="big-heart">💖</div>
+
+    <div class="envelope">
+        <div class="flap"></div>
+
+        <div class="letter">
+
+            <h1>Förlåt ❤️</h1>
+
+            <p>
+            Jag vet att jag inte brukar säga ordet ”älskar” så ofta,
+            men inga ord på den här planeten kan någonsin beskriva
+            hur jag känner för dig 😝💗
+            </p>
+
+            <p>
+            Min älskling, jag vet inte ens var jag ska börja eftersom mitt hjärta
+            är så fullt av känslor för dig. Sedan dagen du kom in i mitt liv
+            har allting känts vackrare och mer meningsfullt.
+            Du är inte bara min flickvän, du är min trygga plats,
+            mitt största stöd och anledningen bakom mina äkta leenden.
+            </p>
+
+            <p>
+            När jag pratar med dig glömmer jag all stress och alla bekymmer.
+            När jag tänker på dig känns mitt hjärta lugnt och lyckligt samtidigt.
+            Jag älskar dig verkligen, inte bara för den du är,
+            utan också för hur du får mig att känna mig —
+            respekterad, omhändertagen och mycket mer.
+            </p>
+
+            <p>
+            Jag är ledsen för allting och jag hoppas att du kan förlåta mig
+            så att vi kan gå tillbaka till hur det var förut.
+            </p>
+
+        </div>
+    </div>
+
+    <button class="open-btn" onclick="openLetter()">
+        Öppna brevet 💌
+    </button>
+
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("wrapper").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
